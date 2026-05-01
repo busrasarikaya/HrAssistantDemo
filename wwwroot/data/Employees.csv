@@ -1,0 +1,55 @@
+EmployeeId,FullName,Department,Title,Location,Manager,Seniority,Skills,HireDate
+E001,Ahmet Yılmaz,IT,Senior Software Engineer,İstanbul,Mehmet Kaya,Senior,"C#, .NET, Microservices, Docker",2018-03-12
+E002,Ayşe Demir,IT,Software Engineer,İstanbul,Mehmet Kaya,Mid,"C#, .NET, REST APIs",2021-06-21
+E003,Can Özkan,IT,Junior Software Engineer,Ankara,Mehmet Kaya,Junior,"C#, SQL, Git",2023-02-10
+E004,Elif Şahin,IT,DevOps Engineer,İstanbul,Mehmet Kaya,Senior,"Docker, Kubernetes, Azure, CI/CD",2019-11-05
+E005,Murat Aksoy,IT,Backend Developer,İzmir,Mehmet Kaya,Mid,".NET, PostgreSQL, Redis",2020-09-14
+E006,Mehmet Kaya,IT,IT Manager,İstanbul,,Lead,"Team Leadership, Architecture, Cloud",2016-01-20
+E007,Zeynep Arslan,HR,HR Specialist,İstanbul,Selin Koç,Mid,"Recruitment, Interviewing, HRIS",2020-04-18
+E008,Berk Yıldırım,HR,HR Analyst,Ankara,Selin Koç,Junior,"Excel, Power BI, Reporting",2022-08-09
+E009,Selin Koç,HR,HR Manager,İstanbul,,Lead,"People Management, Strategy",2017-05-30
+E010,İrem Çelik,HR,Talent Acquisition Specialist,İzmir,Selin Koç,Mid,"Sourcing, LinkedIn, Employer Branding",2021-01-15
+E011,Ali Karaca,Finance,Financial Analyst,İstanbul,Hakan Aydın,Mid,"Excel, Budgeting, Forecasting",2020-07-01
+E012,Deniz Uslu,Finance,Junior Accountant,Ankara,Hakan Aydın,Junior,"Accounting, Excel",2023-03-22
+E013,Hakan Aydın,Finance,Finance Manager,İstanbul,,Lead,"Financial Planning, Risk Analysis",2015-10-10
+E014,Emre Korkmaz,Finance,Senior Accountant,İzmir,Hakan Aydın,Senior,"Accounting, Tax, IFRS",2018-06-17
+E015,Buse Tan,Finance,Cost Control Specialist,İstanbul,Hakan Aydın,Mid,"Cost Analysis, Reporting",2021-09-03
+E016,Kerem Polat,Sales,Sales Executive,İstanbul,Onur Şentürk,Mid,"B2B Sales, CRM, Negotiation",2020-02-11
+E017,Aslı Ergin,Sales,Sales Executive,Ankara,Onur Şentürk,Mid,"B2B Sales, Presentation",2019-12-04
+E018,Onur Şentürk,Sales,Sales Manager,İstanbul,,Lead,"Sales Strategy, Team Management",2016-08-19
+E019,Volkan Efe,Sales,Account Manager,İzmir,Onur Şentürk,Senior,"Key Accounts, Contract Management",2017-03-27
+E020,Melis Akın,Sales,Sales Operations Specialist,İstanbul,Onur Şentürk,Junior,"CRM, Reporting",2022-05-16
+E021,Furkan Taş,Marketing,Digital Marketing Specialist,İstanbul,Ece Öztürk,Mid,"SEO, Google Ads, Analytics",2020-10-01
+E022,Ece Öztürk,Marketing,Marketing Manager,İstanbul,,Lead,"Brand Strategy, Campaign Planning",2016-04-09
+E023,Nilay Sönmez,Marketing,Content Creator,İzmir,Ece Öztürk,Junior,"Content Writing, Social Media",2023-01-05
+E024,Barış Çetin,Marketing,Graphic Designer,Ankara,Ece Öztürk,Mid,"Photoshop, Illustrator, UI Design",2019-07-28
+E025,Pelin Güneş,Marketing,Social Media Specialist,İstanbul,Ece Öztürk,Mid,"Instagram, LinkedIn, Analytics",2021-11-19
+E026,Serkan Doğan,Operations,Operations Specialist,İstanbul,Hasan Demirtaş,Mid,"Process Improvement, Reporting",2019-02-14
+E027,Hasan Demirtaş,Operations,Operations Manager,İstanbul,,Lead,"Operations Management, KPI",2015-06-03
+E028,Özge Kılıç,Operations,Logistics Coordinator,İzmir,Hasan Demirtaş,Junior,"Logistics, Planning",2022-09-12
+E029,Umut Sezer,Operations,Supply Chain Analyst,Ankara,Hasan Demirtaş,Mid,"Supply Chain, Excel",2020-01-08
+E030,Ceren Albayrak,Operations,Process Analyst,İstanbul,Hasan Demirtaş,Senior,"Lean, Six Sigma",2018-04-26
+E031,İsmail Koç,IT,Frontend Developer,İstanbul,Mehmet Kaya,Mid,"React, TypeScript, HTML, CSS",2020-06-18
+E032,Seda Kaplan,IT,QA Engineer,Ankara,Mehmet Kaya,Mid,"Test Automation, Selenium",2019-09-10
+E033,Burak Eren,IT,Mobile Developer,İzmir,Mehmet Kaya,Senior,"Flutter, iOS, Android",2017-11-22
+E034,Gamze Acar,IT,Data Engineer,İstanbul,Mehmet Kaya,Senior,"Python, Spark, ETL",2018-08-14
+E035,Onat Yıldız,IT,AI Engineer,İstanbul,Mehmet Kaya,Senior,"Python, ML, LLMs",2019-05-30
+E036,Derya Işık,HR,HR Business Partner,İstanbul,Selin Koç,Senior,"HR Strategy, Coaching",2018-02-19
+E037,Kaan Bulut,HR,Recruiter,Ankara,Selin Koç,Junior,"Interviewing, ATS",2022-11-01
+E038,Tuba Ekinci,Finance,Payroll Specialist,İstanbul,Hakan Aydın,Mid,"Payroll, Compliance",2019-04-07
+E039,Mert Kılıç,Finance,Financial Controller,İstanbul,Hakan Aydın,Senior,"Financial Control, Auditing",2017-12-13
+E040,Esra Tunç,Sales,Sales Analyst,Ankara,Onur Şentürk,Junior,"Excel, Sales Reporting",2022-06-09
+E041,Levent Sarı,Sales,Regional Sales Lead,İzmir,Onur Şentürk,Senior,"Regional Sales, Leadership",2016-09-01
+E042,Aylin Yavuz,Marketing,Brand Specialist,İstanbul,Ece Öztürk,Mid,"Brand Management, Research",2020-03-17
+E043,Okan Çalışkan,Operations,Warehouse Supervisor,İzmir,Hasan Demirtaş,Senior,"Warehouse Ops, Safety",2017-07-11
+E044,Selma Er,Operations,Operations Analyst,Ankara,Hasan Demirtaş,Junior,"Data Analysis, KPI",2023-01-27
+E045,Yusuf Arı,IT,System Administrator,İstanbul,Mehmet Kaya,Senior,"Linux, Windows Server, Networking",2016-05-02
+E046,Eda Moran,IT,Security Engineer,İstanbul,Mehmet Kaya,Senior,"Cybersecurity, SIEM, SOC",2018-10-08
+E047,Volkan Dinç,IT,Cloud Engineer,Ankara,Mehmet Kaya,Mid,"AWS, Azure, Terraform",2020-12-15
+E048,Nazlı Şeker,HR,Learning & Development Specialist,İstanbul,Selin Koç,Mid,"Training, LMS, Coaching",2021-08-20
+E049,Haluk Genç,Finance,Treasury Specialist,İstanbul,Hakan Aydın,Senior,"Cash Management, Banking",2016-03-09
+E050,İlknur Baş,Sales,Customer Success Manager,İstanbul,Onur Şentürk,Senior,"Customer Success, Retention",2018-01-16
+E051,Ali Yıldırım,IT,Backend Developer,İstanbul,Mehmet Kaya,Senior,"C#, .NET, Microservices, Kafka",2016-05-10
+E052,Zeynep Kara,IT,Backend Developer,Ankara,Mehmet Kaya,Mid,"Java, Spring Boot, PostgreSQL",2019-08-21
+E053,Emre Demir,IT,Backend Developer,İzmir,Mehmet Kaya,Junior,"Node.js, Express, MongoDB",2022-02-14
+E054,Can Özkan,IT,Backend Developer,İstanbul,Mehmet Kaya,Senior,".NET, Redis, Docker, Kubernetes",2015-11-03

@@ -1,0 +1,13 @@
+@using HrAssistantDemo.Components.Layouts
+<Router AppAssembly="@typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <div class="p-4">
+                <h4>Sayfa bulunamadı</h4>
+            </div>
+        </LayoutView>
+    </NotFound>
+</Router>

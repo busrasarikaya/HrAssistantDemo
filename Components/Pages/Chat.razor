@@ -1,0 +1,292 @@
+@page "/"
+@rendermode Microsoft.AspNetCore.Components.Web.RenderMode.InteractiveServer
+@using Microsoft.AspNetCore.Components.Web
+@using HrAssistantDemo.Models
+@inject HrChatService ChatService
+@inject IJSRuntime JS
+
+<div class="grid-center">
+    <div class="card">
+        <div class="card-head">
+            <div class="brand-row">
+                <div class="brand-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="h5">HR Assistant</div>
+                    <div class="subtitle">Local LLMs with .NET Demo</div>
+                </div>
+            </div>
+            <button class="btn ghost" type="button" @onclick="NewChat">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-right:5px">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                    <path d="M3 3v5h5"/>
+                </svg>
+                Yeni sohbet
+            </button>
+        </div>
+
+        @if (_messages.Count == 0)
+        {
+            <!-- RAG Pipeline Görseli -->
+            <div class="pipeline">
+                <div class="pipeline-step">
+                    <div class="step-icon step-1">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                        </svg>
+                    </div>
+                    <div class="step-label">Retrieval</div>
+                    <div class="step-desc">CSV'den ilgili çalışanlar bulunur</div>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon step-2">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                    </div>
+                    <div class="step-label">Injection</div>
+                    <div class="step-desc">Bağlam LLM prompt'una eklenir</div>
+                </div>
+                <div class="pipeline-arrow">→</div>
+                <div class="pipeline-step">
+                    <div class="step-icon step-3">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/>
+                            <path d="M12 8v4l3 3"/>
+                        </svg>
+                    </div>
+                    <div class="step-label">Generation</div>
+                    <div class="step-desc">Llama yanıt üretir</div>
+                </div>
+            </div>
+
+            <!-- Tıklanabilir örnek sorular -->
+            <div class="examples-label">Örnek sorular:</div>
+            <div class="example-chips">
+                @foreach (var ex in _exampleQuestions)
+                {
+                    <button class="chip" type="button" @onclick="() => UseExample(ex)">@ex</button>
+                }
+            </div>
+        }
+
+        <div class="chat-window" id="chat-window">
+            @foreach (var m in _messages)
+            {
+                <div class="msg @(m.IsUser ? "user" : "assistant")">
+                    <div class="bubble">
+                        <div class="meta">@m.Role · @m.Time.ToString("HH:mm")</div>
+
+                        @if (!m.IsUser && m.Retrieved is not null)
+                        {
+                            <!-- RAG Pipeline adım göstergesi -->
+                            <div class="pipeline-trace">
+                                <div class="trace-step done">
+                                    <span class="trace-dot"></span>
+                                    <span>Retrieval</span>
+                                    <span class="trace-info">@m.Retrieved.MatchedCount / @m.Retrieved.TotalEmployeeCount eşleşme</span>
+                                </div>
+                                <div class="trace-step done">
+                                    <span class="trace-dot"></span>
+                                    <span>Injection</span>
+                                    <span class="trace-info">@m.Retrieved.RetrievalSummary</span>
+                                </div>
+                                @if (m.IsDeterministic)
+                                {
+                                    <div class="trace-step deterministic">
+                                        <span class="trace-dot trace-dot-det"></span>
+                                        <span>Deterministik</span>
+                                        <span class="trace-info">LLM atlandı ⚡</span>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="trace-step done">
+                                        <span class="trace-dot"></span>
+                                        <span>Generation</span>
+                                        <span class="trace-info">llama3.1:8b</span>
+                                    </div>
+                                }
+                            </div>
+
+                            <details class="ctx">
+                                <summary>
+                                    <span class="ctx-title">Retrieved context</span>
+                                    <span class="ctx-badge">@m.Retrieved.MatchedCount eşleşme</span>
+                                </summary>
+                                <div class="ctx-body small">
+                                    @if (m.Retrieved.TopMatches.Count == 0)
+                                    {
+                                        <div class="muted">Bu soruya uygun kayıt bulunamadı.</div>
+                                    }
+                                    else
+                                    {
+                                        <div class="ctx-list">
+                                            @foreach (var e in m.Retrieved.TopMatches)
+                                            {
+                                                <div class="ctx-item">
+                                                    <div class="ctx-item-name"><b>@e.FullName</b> <span class="muted emp-id">@e.EmployeeId</span></div>
+                                                    <div class="ctx-item-meta">
+                                                        <span class="tag">@e.Department</span>
+                                                        <span class="tag">@e.Location</span>
+                                                        <span class="tag tag-seniority">@e.Seniority</span>
+                                                    </div>
+                                                    <div class="muted" style="margin-top:4px;font-size:12px">@e.Title · Yönetici: @e.Manager</div>
+                                                    <div class="muted" style="font-size:12px">🛠 @e.Skills</div>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+                            </details>
+                        }
+
+                        @if (m.IsTyping)
+                        {
+                            <div class="typing-indicator">
+                                <span></span><span></span><span></span>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="text">@((MarkupString)FormatText(m.Text))</div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="input-row">
+            <input class="input"
+                   @bind="_input"
+                   @bind:event="oninput"
+                   @onkeydown="HandleKeyDown"
+                   placeholder="Sorunuzu yazınız..."
+                   autocomplete="off"
+                   disabled="@_busy" />
+
+            <button class="btn primary" type="button" disabled="@_busy" @onclick="SendAsync">
+                @if (_busy)
+                {
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="spin">
+                        <path d="M21 12a9 9 0 1 1-6.22-8.56"/>
+                    </svg>
+                }
+                else
+                {
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                }
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private readonly List<ChatMessageVm> _messages = new();
+    private ChatHistory? _history;
+    private string _input = string.Empty;
+    private bool _busy;
+
+    private readonly string[] _exampleQuestions =
+    [
+        "İstanbul'da IT'de kaç kişi var?",
+        "En eski çalışan kim?",
+        "Docker bilen senior çalışanları göster",
+        "Can Özkan'ın kıdemi nedir?",
+        "IT ekibinin güçlü yönleri neler?",
+        "Mehmet Kaya'ya bağlı çalışanların teknoloji stack'ini değerlendirir misin?"
+    ];
+
+    protected override void OnInitialized()
+    {
+        _history = ChatService.CreateNewChat();
+    }
+
+    private void UseExample(string question)
+    {
+        _input = question;
+    }
+
+    private void NewChat()
+    {
+        _messages.Clear();
+        _history = ChatService.CreateNewChat();
+        _input = string.Empty;
+    }
+
+    private async Task HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && !e.ShiftKey)
+            await SendAsync();
+    }
+
+    private async Task SendAsync()
+    {
+        if (_busy) return;
+        var text = _input?.Trim();
+        if (string.IsNullOrWhiteSpace(text) || _history is null) return;
+
+        _busy = true;
+        _messages.Add(ChatMessageVm.User(text));
+        _input = string.Empty;
+
+        // Typing indicator
+        var typingMsg = ChatMessageVm.Typing();
+        _messages.Add(typingMsg);
+        await InvokeAsync(StateHasChanged);
+        await ScrollToBottomAsync();
+
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(120));
+            var result = await ChatService.GetReplyAsync(_history, text, cts.Token);
+
+            _messages.Remove(typingMsg);
+            var reply = string.IsNullOrWhiteSpace(result.Reply) ? "(boş cevap)" : result.Reply;
+            _messages.Add(ChatMessageVm.Assistant(reply, result.Retrieved, result.IsDeterministic));
+        }
+        catch (OperationCanceledException)
+        {
+            _messages.Remove(typingMsg);
+            _messages.Add(ChatMessageVm.Assistant("⏱️ Zaman aşımı. Ollama çalışıyor mu kontrol edin.", null));
+        }
+        catch (Exception ex)
+        {
+            _messages.Remove(typingMsg);
+            _messages.Add(ChatMessageVm.Assistant($"Hata: {ex.Message}", null));
+        }
+        finally
+        {
+            _busy = false;
+            await InvokeAsync(StateHasChanged);
+            await ScrollToBottomAsync();
+        }
+    }
+
+    private async Task ScrollToBottomAsync()
+    {
+        await JS.InvokeVoidAsync("scrollChatToBottom", "chat-window"); 
+    }
+
+    private static string FormatText(string s) => (s ?? string.Empty).Replace("\n", "<br/>");
+
+    private record ChatMessageVm(string Role, bool IsUser, string Text, DateTime Time, RetrievedContext? Retrieved, bool IsTyping = false, bool IsDeterministic = false)
+    {
+        public static ChatMessageVm User(string text) => new("Sen", true, text, DateTime.Now, null);
+
+        public static ChatMessageVm Assistant(string text, RetrievedContext? retrieved, bool isDeterministic = false) => new("Asistan", false, text, DateTime.Now, retrieved, IsDeterministic: isDeterministic);
+
+        public static ChatMessageVm Typing() => new("Asistan", false, "", DateTime.Now, null, IsTyping: true);
+    }
+}
